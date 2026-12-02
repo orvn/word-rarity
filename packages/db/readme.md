@@ -1,14 +1,37 @@
 # @word-rarity/db
 
-SQLite mirror of `packages/data/raw/ngrams`, the production source of truth for word frequency over time
+SQLite database of `packages/data/raw/ngrams`, used in production
 
-## Build
+## Build and run locally
+
+From the repo root:
 
 ```sh
-bun run --filter @word-rarity/db build
+bun install
+bun run --filter @word-rarity/data fetch-ngrams # skip if raw/ngrams/1grams.tsv exists, ~5 min, streams 12 GiB
+bun run --filter @word-rarity/db build # writes packages/db/word-rarity.sqlite
 ```
 
-Writes `word-rarity.sqlite` (gitignored) from `1grams.tsv` and `corpus-totals.tsv`. Run `fetch-ngrams` in `@word-rarity/data` first
+Assuming `sqlite3` is installed:
+
+```sh
+sqlite3 packages/db/word-rarity.sqlite
+```
+
+```sql
+.mode column
+.headers on
+select * from meta;
+select year, match_count, printf('%.6f%%', frequency * 100) as freq
+  from word_frequency where word = 'epidemic' and year between 1990 and 2019;
+.quit
+```
+
+Or use this quick one-liner:
+
+```sh
+sqlite3 -header -column packages/db/word-rarity.sqlite "select year, frequency from word_frequency where word = 'zymurgy' and year >= 2000"
+```
 
 ## Schema
 

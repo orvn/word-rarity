@@ -18,10 +18,7 @@ This project is a monorepo (Bun workspaces) with packages:
 - **Site**
   - _Astro 7_: static output, client-side routing via `<ClientRouter />`
   - _Alpine.js_: lightweight interactivity, no build step
-  - _Bun_: package manager and script runner
   - _SCSS_: including breakpoint mixins and Foundation-type base styles
-
-
 
 ## Quickstart
 
@@ -38,6 +35,10 @@ bun run check      # type check every package
 To run a script in one package, use `bun run --filter @word-rarity/site <script>` or `cd` into it.
 
 _(Use `bun run build` rather than `bun build`, which invokes bun's own bundler instead of the script)_
+
+### Data
+
+The site reads from a SQLite database built from Google Books Ngram data. See [`packages/db/readme.md`](packages/db/readme.md) to build the database for deployment.
 
 ## Commit messages
 
