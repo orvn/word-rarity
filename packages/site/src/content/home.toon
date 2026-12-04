@@ -1,14 +1,27 @@
 meta:
   title: null
-  description: A fast, accessible static site template built with Astro and Alpine.js.
+  description: "Compare words by how often they appear in printed books from 1800 to 2019, scored from 1, rare, to 100, common."
   og_image: /og-default.png
 
 options: null
 
 content:
-  heading: Site Name
-  tagline: A minimal, opinionated starting point.
-  cta_primary: Get started
-  cta_primary_href: "#"
-  cta_secondary: Learn more
-  cta_secondary_href: "#"
+  heading: Word rarity
+  caption: "1 is rare, 100 is common"
+  placeholder: Add a word
+  add_label: Add word
+  remove_label: Remove
+  shuffle_label: Try another set of words
+  range_legend: Time range
+  unit: of 100
+  meta: "peak {year}, {trend}"
+  empty: No data for this word yet
+  chart_label: "{word} frequency in print, {start} to {end}"
+  trends:
+    rising: rising
+    falling: falling
+    steady: steady
+  ranges[3]{label,start}:
+    All time,1800
+    Since 1900,1900
+    Since 1950,1950
