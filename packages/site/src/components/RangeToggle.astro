@@ -18,7 +18,9 @@ const { legend, ranges } = Astro.props;
   ))}
 </fieldset>
 
-<style>
+<style lang="scss">
+  @use '../styles/breakpoints' as *;
+
   .range-toggle {
     display: inline-flex;
     gap: 0.25rem;
@@ -60,5 +62,22 @@ const { legend, ranges } = Astro.props;
   .range-option input:focus-visible + .range-label {
     outline: 0.0625rem solid var(--mine-shaft);
     outline-offset: 0.1875rem;
+  }
+
+  @include medium {
+    .range-toggle {
+      display: flex;
+      width: 100%;
+    }
+
+    .range-option {
+      flex: 1;
+    }
+
+    .range-label {
+      padding-inline: 0.5rem;
+      text-align: center;
+      white-space: nowrap;
+    }
   }
 </style>
