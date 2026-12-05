@@ -172,7 +172,7 @@ function axisTicks(start: number, end: number): Tick[] {
   const span = end - start;
   const step = span >= 200 ? 50 : span >= 100 ? 25 : 20;
   const years: number[] = [];
-  for (let year = start; year < end - step * 0.3; year += step) years.push(year);
+  for (let year = start; year < end - step / 2; year += step) years.push(year);
   years.push(end);
   return years.map((year) => ({ year, pct: ((year - start) / span) * 100 }));
 }
