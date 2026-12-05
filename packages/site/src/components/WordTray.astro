@@ -1,0 +1,164 @@
+---
+import IconButton from './IconButton.astro';
+
+interface Props {
+  placeholder: string;
+  addLabel: string;
+  removeLabel: string;
+}
+
+const { placeholder, addLabel, removeLabel } = Astro.props;
+---
+
+<!-- The input is a list item so it wraps inline after the last chip -->
+<form class="word-tray" aria-label={addLabel} @submit.prevent="add()">
+
+  <ul class="word-chips" role="list">
+    <template x-for="item in items" :key="item.word">
+      <li class="word-chip" :class="`hue-${item.hue}`">
+        <span class="word-swatch" aria-hidden="true"></span>
+        <span class="word-chip-label" x-text="item.word"></span>
+        <button
+          type="button"
+          class="word-chip-remove"
+          :aria-label={`'${removeLabel} ' + item.word`}
+          @click="remove(item.word)"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </li>
+    </template>
+
+    <li class="word-tray-field">
+      <label for="word-input" class="sr-only">{addLabel}</label>
+      <input
+        id="word-input"
+        class="word-input"
+        type="text"
+        placeholder={placeholder}
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="done"
+        x-model="draft"
+        @keydown.backspace="removeLast()"
+      />
+    </li>
+  </ul>
+
+  <IconButton type="submit" label={addLabel} :disabled="full">+</IconButton>
+
+</form>
+
+<style lang="scss">
+  @use '../styles/breakpoints' as *;
+
+  .word-tray {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.625rem 0.625rem 0.875rem;
+    border-radius: var(--radius-lg);
+    background: var(--seashell);
+    box-shadow: var(--shadow-inset);
+    transition: box-shadow 200ms ease;
+  }
+
+  .word-tray:focus-within {
+    box-shadow: var(--shadow-inset), 0 0 0 0.125rem var(--nobel);
+  }
+
+  .word-chips {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .word-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5625rem;
+    padding: 0.5rem 0.625rem 0.5rem 0.5625rem;
+    border-radius: var(--radius-pill);
+    background: var(--alabaster);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .word-swatch {
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: var(--radius-sm);
+    background: var(--hue-gradient);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .word-chip-label {
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--mine-shaft);
+  }
+
+  .word-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--nobel);
+    font-size: 1.0625rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+
+  .word-chip-remove:hover {
+    color: var(--mine-shaft);
+    background: var(--gallery);
+  }
+
+  .word-tray-field {
+    flex: 1;
+    min-width: 11.25rem;
+  }
+
+  /* Undo Foundation [type=text] styles */
+  .word-input {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0.5rem 0.625rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: var(--text-lg);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--mine-shaft);
+  }
+
+  .word-input:focus {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: 0;
+  }
+
+  .word-input::placeholder {
+    color: var(--nobel);
+  }
+
+  @include small {
+    .word-tray-field {
+      min-width: 100%;
+    }
+  }
+</style>

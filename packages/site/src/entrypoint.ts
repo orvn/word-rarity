@@ -16,8 +16,11 @@
  */
 
 import type { Alpine } from 'alpinejs';
+import { wordRarity } from './lib/word-rarity';
 
 export default (Alpine: Alpine) => {
+  Alpine.data('wordRarity', wordRarity);
+
   // Example: simple counter component
   Alpine.data('counter', () => ({
     count: 0,

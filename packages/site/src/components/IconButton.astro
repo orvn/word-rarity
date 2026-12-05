@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'button'> {
+  label: string;
+  size?: 'md' | 'lg';
+  [attr: string]: unknown;
+}
+
+const { label, size = 'md', type = 'button', class: className, ...rest } = Astro.props;
+---
+
+<button
+  type={type}
+  class:list={['icon-button', `icon-button-${size}`, className]}
+  aria-label={label}
+  title={label}
+  {...rest}
+>
+  <span aria-hidden="true"><slot /></span>
+</button>
+
+<style>
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 3.125rem;
+    height: 3.125rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--alabaster);
+    color: var(--dove-gray);
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: color 200ms ease, transform 200ms ease;
+  }
+
+  .icon-button:hover {
+    color: var(--mine-shaft);
+  }
+
+  .icon-button:active {
+    transform: translateY(0.0625rem);
+  }
+
+  .icon-button:disabled {
+    color: var(--nobel);
+    cursor: default;
+  }
+
+  .icon-button-lg {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.375rem;
+  }
+</style>

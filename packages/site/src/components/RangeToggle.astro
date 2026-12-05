@@ -1,0 +1,64 @@
+---
+interface Props {
+  legend: string;
+  ranges: { label: string; start: number }[];
+}
+
+const { legend, ranges } = Astro.props;
+---
+
+<fieldset class="range-toggle">
+  <legend class="sr-only">{legend}</legend>
+
+  {ranges.map(({ label, start }) => (
+    <label class="range-option">
+      <input type="radio" name="range" value={start} class="sr-only" x-model.number="start" />
+      <span class="range-label">{label}</span>
+    </label>
+  ))}
+</fieldset>
+
+<style>
+  .range-toggle {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.3125rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--seashell);
+    box-shadow: var(--shadow-inset);
+  }
+
+  .range-option {
+    display: block;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .range-label {
+    display: block;
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--suva);
+    transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .range-option:hover .range-label {
+    color: var(--mine-shaft);
+  }
+
+  .range-option input:checked + .range-label {
+    background: var(--alabaster);
+    color: var(--mine-shaft);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .range-option input:focus-visible + .range-label {
+    outline: 0.0625rem solid var(--mine-shaft);
+    outline-offset: 0.1875rem;
+  }
+</style>

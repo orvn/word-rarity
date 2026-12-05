@@ -1,0 +1,95 @@
+---
+import WordTray from './WordTray.astro';
+import RarityList from './RarityList.astro';
+import RangeToggle from './RangeToggle.astro';
+import IconButton from './IconButton.astro';
+import type { HomeContent } from '../lib/content';
+import type { WordData, WordRarityOptions } from '../lib/word-rarity';
+
+interface Props {
+  content: HomeContent;
+  data: WordData;
+}
+
+const MAX_WORDS = 5;
+
+const { content: c, data } = Astro.props;
+
+const options: WordRarityOptions = {
+  data,
+  labels: {
+    unit: c.unit,
+    meta: c.meta,
+    empty: c.empty,
+    chart_label: c.chart_label,
+    trends: c.trends,
+  },
+  max: MAX_WORDS,
+};
+---
+
+<section
+  class="rarity-card"
+  aria-labelledby="rarity-heading"
+  x-data={`wordRarity(${JSON.stringify(options)})`}
+>
+
+  <WordTray
+    placeholder={c.placeholder}
+    addLabel={c.add_label}
+    removeLabel={c.remove_label}
+  />
+
+  <RarityList heading={c.heading} caption={c.caption} unit={c.unit} />
+
+  <footer class="rarity-controls">
+    <RangeToggle legend={c.range_legend} ranges={c.ranges} />
+    <IconButton size="lg" label={c.shuffle_label} @click="shuffle()">↻</IconButton>
+  </footer>
+
+</section>
+
+<style lang="scss">
+  @use '../styles/breakpoints' as *;
+
+  .rarity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.875rem;
+    width: 100%;
+    max-width: var(--container-width);
+    padding: 2.5rem 2.75rem;
+    border-radius: var(--radius-xl);
+    background: var(--porcelain);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Read by child components, so global */
+  .rarity-card {
+    :global(.hue-apricot)   { --hue: var(--apricot);   --hue-gradient: var(--gradient-apricot); }
+    :global(.hue-tradewind) { --hue: var(--tradewind); --hue-gradient: var(--gradient-tradewind); }
+    :global(.hue-wisteria)  { --hue: var(--wisteria);  --hue-gradient: var(--gradient-wisteria); }
+    :global(.hue-pistachio) { --hue: var(--pistachio); --hue-gradient: var(--gradient-pistachio); }
+    :global(.hue-honey)     { --hue: var(--honey);     --hue-gradient: var(--gradient-honey); }
+  }
+
+  .rarity-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  @include medium {
+    .rarity-card {
+      gap: 1.5rem;
+      padding: 1.5rem 1.25rem;
+      border-radius: 2rem;
+    }
+
+    .rarity-controls {
+      flex-wrap: wrap;
+    }
+  }
+</style>

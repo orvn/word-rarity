@@ -1,0 +1,192 @@
+---
+interface Props {
+  heading: string;
+  caption: string;
+  unit: string;
+}
+
+const { heading, caption, unit } = Astro.props;
+---
+
+<div class="rarity-list">
+
+  <header class="rarity-header">
+    <h1 id="rarity-heading" class="rarity-title">{heading}</h1>
+    <p class="rarity-caption">{caption}</p>
+  </header>
+
+  <ul class="rarity-rows" role="list">
+    <template x-for="item in items" :key="item.word">
+      <li class="rarity-row grid-x align-middle" :class="`hue-${item.hue}`">
+
+        <div class="cell small-12 medium-3 rarity-label">
+          <h2 class="rarity-word" x-text="item.word"></h2>
+          <p class="rarity-score" x-show="item.found">
+            <data class="rarity-value" :value="item.rarity" x-text="item.rarity"></data>
+            <span class="rarity-unit">{unit}</span>
+          </p>
+          <p class="rarity-meta" x-text="item.meta"></p>
+        </div>
+
+        <div class="cell small-12 medium-9">
+          <svg
+            class="rarity-chart"
+            viewBox="0 0 460 72"
+            preserveAspectRatio="none"
+            role="img"
+            :aria-label="item.label"
+            x-show="item.found"
+          >
+            <defs>
+              <linearGradient :id="`ribbon-${item.id}`" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-opacity="0.35"></stop>
+                <stop offset="1"></stop>
+              </linearGradient>
+            </defs>
+            <path :d="item.bars" :fill="`url(#ribbon-${item.id})`"></path>
+          </svg>
+        </div>
+
+      </li>
+    </template>
+  </ul>
+
+  <div class="grid-x" aria-hidden="true">
+    <ul class="cell small-12 medium-9 medium-offset-3 rarity-axis" role="list">
+      <template x-for="tick in ticks" :key="tick.year">
+        <li class="rarity-tick" :style="`left: ${tick.pct}%`" x-text="tick.year"></li>
+      </template>
+    </ul>
+  </div>
+
+</div>
+
+<style lang="scss">
+  @use '../styles/breakpoints' as *;
+
+  .rarity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+  }
+
+  .rarity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-inline: 0.375rem;
+  }
+
+  .rarity-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--mine-shaft);
+  }
+
+  .rarity-caption {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--chalice);
+  }
+
+  .rarity-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+    margin: 0;
+    padding-inline: 0.375rem;
+  }
+
+  .rarity-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding-right: 1.75rem;
+  }
+
+  .rarity-word {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--mine-shaft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rarity-score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    margin: 0;
+  }
+
+  .rarity-value {
+    font-size: var(--text-3xl);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+    color: var(--mine-shaft);
+  }
+
+  .rarity-unit {
+    font-size: var(--text-sm);
+    color: var(--chalice);
+  }
+
+  .rarity-meta {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--suva);
+  }
+
+  .rarity-chart {
+    width: 100%;
+    height: 4.5rem;
+    overflow: visible;
+  }
+
+  .rarity-chart stop {
+    stop-color: var(--hue);
+  }
+
+  .rarity-axis {
+    position: relative;
+    height: 1.125rem;
+    margin: 0;
+    padding-inline: 0.375rem;
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--chalice);
+  }
+
+  .rarity-tick {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  .rarity-tick:first-child {
+    transform: none;
+  }
+
+  .rarity-tick:last-child {
+    transform: translateX(-100%);
+  }
+
+  @include medium {
+    .rarity-label {
+      padding-right: 0;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

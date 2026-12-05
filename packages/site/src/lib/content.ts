@@ -11,6 +11,22 @@ export interface GlobalContent {
   og_image: string;
 }
 
+export interface HomeContent {
+  heading: string;
+  caption: string;
+  placeholder: string;
+  add_label: string;
+  remove_label: string;
+  shuffle_label: string;
+  range_legend: string;
+  unit: string;
+  meta: string;
+  empty: string;
+  chart_label: string;
+  trends: { rising: string; falling: string; steady: string };
+  ranges: { label: string; start: number }[];
+}
+
 export interface PageMeta {
   title: string | null;
   description: string;

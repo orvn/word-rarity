@@ -35,7 +35,6 @@
      Typography
   -------------------------------------------------------------------------- */
 
-   /* Self-hosted, see the font-face block in global.scss */
    --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
       Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
    --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
@@ -43,16 +42,16 @@
       Consolas, 'DejaVu Sans Mono', monospace;
 
    /* Type scale, stepped down at the large breakpoint in global.scss */
-   --text-xs: 0.75rem;          /* meta, axis */
-   --text-sm: 0.8125rem;        /* labels, tabs */
-   --text-base: 1rem;           /* chip word */
-   --text-lg: 1.375rem;         /* word input */
-   --text-xl: 1.625rem;         /* serif word */
+   --text-xs: 0.75rem;
+   --text-sm: 0.8125rem;
+   --text-base: 1rem;
+   --text-lg: 1.375rem;
+   --text-xl: 1.625rem;
    --text-2xl: 2rem;
-   --text-3xl: 2.875rem;        /* rarity number */
+   --text-3xl: 2.875rem;
    --text-4xl: 3.5rem;
 
-   --tracking-tight: -0.03em;   /* rarity number */
+   --tracking-tight: -0.03em;
 
 
    /* -------------------------------------------------------------------------
@@ -66,20 +65,20 @@
    /* -------------------------------------------------------------------------
      Radii
   -------------------------------------------------------------------------- */
-   --radius-sm: 0.5rem;         /* swatch */
-   --radius-lg: 2.25rem;        /* input tray */
-   --radius-xl: 2.75rem;        /* card */
+   --radius-sm: 0.5rem;
+   --radius-lg: 2.25rem;
+   --radius-xl: 2.75rem;
    --radius-pill: 9999rem;
 
 
    /* -------------------------------------------------------------------------
-     Shadows, soft drop plus a one pixel white inner highlight
+     Shadows
   -------------------------------------------------------------------------- */
    --shadow-xs: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.1);
-   --shadow-sm: 0 0.1875rem 0.5rem rgb(0 0 0 / 0.08), 0 0.0625rem 0.0625rem rgb(0 0 0 / 0.04), inset 0 0.0625rem 0 var(--white);
-   --shadow-md: 0 0.5rem 1.125rem rgb(0 0 0 / 0.09), 0 0.0625rem 0.125rem rgb(0 0 0 / 0.05), inset 0 0.0625rem 0 var(--white);
-   --shadow-lg: 0 1.875rem 4.375rem -1.5rem rgb(0 0 0 / 0.14), 0 0.125rem 0.375rem rgb(0 0 0 / 0.04), inset 0 0.0625rem 0 var(--white);
-   --shadow-inset: inset 0 0.1875rem 0.5rem rgb(0 0 0 / 0.07), inset 0 -0.0625rem 0 var(--white);
+   --shadow-sm: 0 0.1875rem 0.5rem rgb(0 0 0 / 0.08), 0 0.0625rem 0.0625rem rgb(0 0 0 / 0.04), inset 0 0.0625rem 0 #fff;
+   --shadow-md: 0 0.5rem 1.125rem rgb(0 0 0 / 0.09), 0 0.0625rem 0.125rem rgb(0 0 0 / 0.05), inset 0 0.0625rem 0 #fff;
+   --shadow-lg: 0 1.875rem 4.375rem -1.5rem rgb(0 0 0 / 0.14), 0 0.125rem 0.375rem rgb(0 0 0 / 0.04), inset 0 0.0625rem 0 #fff;
+   --shadow-inset: inset 0 0.1875rem 0.5rem rgb(0 0 0 / 0.07), inset 0 -0.0625rem 0 #fff;
 
    /* -------------------------------------------------------------------------
      Z-index
@@ -89,13 +88,12 @@
    --z-modal: 1000;
 
    /* -------------------------------------------------------------------------
-     Temporary: starter names mapped onto the new palette so existing css
-     keeps rendering, delete once global.scss and components use the new names
+     Temporary aliases for the starter names, delete once the css uses the new palette
   -------------------------------------------------------------------------- */
    --woodsmoke: var(--gallery);
-   --tuna: var(--concrete);
+   --tuna: var(--seashell);
    --bone: var(--mine-shaft);
-   --sandstone: var(--suva-gray);
+   --sandstone: var(--suva);
    --tan: var(--apricot);
    --buff: var(--apricot-light);
    --tobacco: var(--mine-shaft);
